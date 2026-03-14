@@ -57,3 +57,20 @@ print(json.dumps(result,indent=2))
 for dish in result["dishes"]:
     if dish.get("price") is None:
         print(f"Warning: missing price for {dish['german_name']}")
+
+question_about_menu = sys.argv[2]
+prompt = f""" User has a questions about the menu:
+
+Menu info:
+{result}
+
+Question:
+{question_about_menu}
+"""
+
+response_1 = client.messages.create(model="claude-haiku-4-5-20251001",
+                                    max_tokens=1024,
+                                    messages = [{"role":"user",
+                                                 "content":prompt}])
+
+print(response_1.content[0].text)
